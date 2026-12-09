@@ -615,7 +615,8 @@ For performance-critical applications, prefer the optimized <a href="https://git
 <th>Entries</th>
 <th>Contains Win Distances</th>
 <th>Disk Size</th>
-<th>In-Memory Size (Python)</th>
+<th>In-Memory Size (CPython / PyPy)</th>
+<th>In-Memory Size (<a href="https://github.com/MarkusThill/BitBully">BitBully</a>, C++)</th>
 <th>Description</th>
 </tr>
 </thead>
@@ -627,7 +628,8 @@ For performance-critical applications, prefer the optimized <a href="https://git
 <td>34 515</td>
 <td>✗</td>
 <td>102 KB</td>
-<td>277 336 B (~271 KB)</td>
+<td>~4.0 MB / ~2.6 MB</td>
+<td>~0.8 MB</td>
 <td>Smallest opening book, containing all unique positions up to 8 moves. Stores only win/loss outcomes without distances.</td>
 </tr>
 <tr>
@@ -637,7 +639,8 @@ For performance-critical applications, prefer the optimized <a href="https://git
 <td>1 735 945</td>
 <td>✗</td>
 <td>6.7 MB</td>
-<td>15 225 112 B (~14.9 MB)</td>
+<td>~173 MB / ~68 MB</td>
+<td>~14 MB</td>
 <td>Covers all positions up to 12 plies (≈ 1.7 M). Stores only win/loss outcomes (−1 = loss, 0 = draw, 1 = win).</td>
 </tr>
 <tr>
@@ -647,11 +650,27 @@ For performance-critical applications, prefer the optimized <a href="https://git
 <td>4 200 899</td>
 <td>✓</td>
 <td>21 MB</td>
-<td>34 724 184 B (~33.1 MB)</td>
+<td>~464 MB / ~164 MB</td>
+<td>~33 MB</td>
 <td>The most detailed book. Extends 12-ply by including signed distance values indicating how many moves remain until a win or loss. Recommended for research and analysis.</td>
 </tr>
 </tbody>
 </table>
+<p>The in-memory sizes are how much the process grows (resident memory) when the
+pure-Python implementation loads a database: on 64-bit Linux, with CPython 3.12
+and PyPy 3.11. CPython 3.14 grows by the same amount. The file packs each entry
+into 3 to 5 bytes, but in CPython each entry becomes a tuple and one or two
+integer objects, about 105 bytes in total. PyPy stores small tuples of integers
+more compactly, at about 41 bytes per entry for the 12-ply books.
+<code>get_book_memory_size()</code> adds up the sizes of these objects, which is about 10%
+less than the growth of the process, because the memory allocator rounds every
+object up.</p>
+<p>The C++ implementation in <a href="https://github.com/MarkusThill/BitBully">BitBully</a>
+(measured with bitbully 0.1.0, <code>OpeningBookCore</code>) stores each entry in 8 bytes:
+a 4-byte key and a 1-byte value, plus 3 bytes of padding. While a book is being
+loaded, the memory use briefly reaches about twice that size, because the
+array is enlarged step by step. The BitBully solver itself needs another
+~96 MB for its transposition table, with or without an opening book.</p>
 <p>All databases are <strong>sorted by Huffman-encoded position keys</strong> for efficient binary-search lookup.</p>
 <hr />
 <h2 id="pure-python-implementation-educational-and-non-performance-critical">Pure-Python Implementation — Educational and Non-Performance Critical</h2>
