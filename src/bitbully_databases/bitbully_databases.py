@@ -338,8 +338,13 @@ class BitBullyDatabases:
     def get_book_memory_size(self) -> int | None:
         """Return the approximate memory size of the loaded book list.
 
+        The size is that of the list object itself, as reported by
+        `sys.getsizeof`. PyPy does not implement `sys.getsizeof`; there, the
+        method returns `None`.
+
         Returns:
-            int | None: Size in bytes (via :func:`sys.getsizeof`) or `None` if not loaded.
+            int | None: Size in bytes, or `None` on Python implementations
+                without `sys.getsizeof`, such as PyPy.
 
         Raises:
             ValueError: If no database is loaded.
@@ -381,7 +386,10 @@ class BitBullyDatabases:
         """
         if self.book is None:
             raise ValueError("No database loaded; cannot determine book memory size.")
-        return sys.getsizeof(self.book) if self.book is not None else None
+        try:
+            return sys.getsizeof(self.book)
+        except TypeError:  # PyPy always raises TypeError here
+            return None
 
     def has_win_distances(self) -> bool:
         """Indicate whether the loaded database stores winning distances (scores) separately.
