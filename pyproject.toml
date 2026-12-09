@@ -1,7 +1,7 @@
 # https://packaging.python.org/en/latest/tutorials/packaging-projects/#creating-pyproject-toml
 [project]
 name = "bitbully-databases"
-version = "0.1.0"
+version = "0.1.1"
 description = "Opening Databases for the Board Game Connect-4"
 authors = [
     { name = "Markus Thill" }

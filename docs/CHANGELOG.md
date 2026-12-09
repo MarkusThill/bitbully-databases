@@ -1,3 +1,9 @@
+## v0.1.1 (2026-12-09)
+
+### Fix
+
+- count the tuples and integers in the book memory size (#6)
+
 ## v0.1.0 (2026-12-09)
 
 ### Feat
