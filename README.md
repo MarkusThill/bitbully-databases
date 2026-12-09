@@ -20,7 +20,7 @@ For high-performance inference, use the native **C++/pybind11 BitBully API** to 
 
 ## Install
 
-Install `bitbully-databases` via pip:
+Requires Python 3.11 or newer (CPython or PyPy). Install `bitbully-databases` via pip:
 
 ```bash
 pip install bitbully-databases

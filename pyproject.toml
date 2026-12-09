@@ -10,7 +10,7 @@ maintainers = [
     { name = "Markus Thill" }
 ]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 license = "MIT"
 license-files = ["LICENSE"]
@@ -19,10 +19,13 @@ keywords = ["connect-4", "opening book", "database"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = []
 
@@ -50,11 +53,6 @@ dev = [
     "ruff",
     "ty",
 ]
-
-# Zensical needs Python 3.11; the package itself still supports 3.10.
-[tool.uv.dependency-groups]
-docs = { requires-python = ">=3.11" }
-dev = { requires-python = ">=3.11" }
 
 [build-system]
 requires = ["setuptools>=77.0.0"]
@@ -88,6 +86,7 @@ exclude = '\.git'
 allow-init-docstring = true
 
 [tool.ruff]
+target-version = "py311"
 line-length = 120
 include = ["pyproject.toml", "src/**/*.py", "scripts/**/*.py", "tests/**/*.py"]
 exclude = ["*.pyi"]
@@ -136,4 +135,4 @@ select = [
 convention = "google"
 
 [tool.ty.environment]
-python-version = "3.10"
+python-version = "3.11"
