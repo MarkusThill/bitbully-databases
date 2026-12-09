@@ -3,6 +3,8 @@
 
 ## Installing BitBully Databases
 
+Requires Python 3.11 or newer (CPython or PyPy).
+
 Install `bitbully-databases` with pip or [uv](https://docs.astral.sh/uv/). With uv,
 use `uv add` in a project, or `uv pip install` in an existing virtual environment.
 
