@@ -1,5 +1,7 @@
 """Test the basic opening book functionality."""
 
+import sys
+
 import pytest
 
 import bitbully_databases as bbd
@@ -125,6 +127,26 @@ def test_get_book_size(request: pytest.FixtureRequest, openingbook_fixture: str,
     openingbook = request.getfixturevalue(openingbook_fixture)
     size = openingbook.get_book_size()
     assert size == expected_size
+
+
+def test_get_book_memory_size(openingbook_8ply: bbd.BitBullyDatabases) -> None:
+    """Test that the memory size is reported on CPython and is None on PyPy.
+
+    Args:
+        openingbook_8ply (bbd.BitBullyDatabases): The 8-ply BitBullyDatabases instance.
+    """
+    size = openingbook_8ply.get_book_memory_size()
+    if sys.implementation.name == "pypy":
+        assert size is None
+    else:
+        assert isinstance(size, int)
+        assert size > 0
+
+
+def test_get_book_memory_size_without_database() -> None:
+    """Test that the memory size cannot be determined without a loaded database."""
+    with pytest.raises(ValueError, match="No database loaded"):
+        bbd.BitBullyDatabases(None).get_book_memory_size()
 
 
 @pytest.mark.parametrize(
