@@ -1,16 +1,14 @@
-# See https://pre-commit.com for more information
-# See https://pre-commit.com/hooks.html for more hooks
-exclude: |
-  (?x)  # Enable verbose regex for better readability
-  (src/bitbully/assets/book_12ply\.dat
-   |src/bitbully/assets/book_12ply_distances\.dat)
+# Hooks run with prek (https://prek.j178.dev/), which reads the pre-commit
+# configuration format. See https://pre-commit.com/hooks.html for more hooks.
+exclude: ^src/bitbully_databases/assets/ # binary databases
 repos:
-  - repo: https://github.com/facebook/pyrefly-pre-commit
-    rev: 0.0.1
+  - repo: local
     hooks:
-      - id: pyrefly-typecheck-system
-        name: Pyrefly (type checking)
-        pass_filenames: false # Recomended to do full repo checks. However, you can change this to `true` to only check changed files
+      - id: ty
+        name: ty (type checking)
+        entry: uv run --no-sync ty check src/bitbully_databases
+        language: system
+        pass_filenames: false
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -19,31 +17,33 @@ repos:
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-added-large-files
-        args: [ '--maxkb=500' ]
-        exclude: ^src/bitbully_databases/assets/
+        args: [ '--maxkb=512' ]
+        exclude: ^uv\.lock$
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.9.1
+    rev: v4.20.1
     hooks:
       - id: commitizen
       - id: commitizen-branch
         stages: [ pre-push ]
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # Ruff version.
-    rev: v0.14.3
+    rev: v0.17.6
     hooks:
       # Run the linter.
-      - id: ruff
+      - id: ruff-check
         args: [ --fix ]
-      # Run the formatter.
+      # Run the formatter. Since v0.17, the hook also formats Markdown by
+      # default; keep the code examples in the docs as they are written.
       - id: ruff-format
+        types_or: [ python, pyi, jupyter ]
   - repo: https://github.com/kynan/nbstripout
-    rev: 0.8.1
+    rev: 0.9.2
     hooks:
       - id: nbstripout
         files: \.ipynb$  # Only run on notebooks
 
   - repo: https://github.com/jsh9/pydoclint
-    rev: 0.7.6
+    rev: 0.12.0
     hooks:
       - id: pydoclint
         args: [--style=google, --check-return-types=True]

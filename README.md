@@ -1,9 +1,17 @@
-# bitbully-databases
-Opening Databases for the Board Game Connect-4.
+# BitBully Databases — Opening Books for Connect-4
 
-<h1 align="center">
-<img src="https://raw.githubusercontent.com/MarkusThill/bitbully-databases/master/bitbully-databases-logo.png" alt="bitbully-logo-full" width="400" >
-</h1><br>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MarkusThill/bitbully-databases/master/bitbully-databases-logo.png" alt="BitBully Databases logo" width="400">
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/bitbully-databases/"><img src="https://img.shields.io/pypi/v/bitbully-databases" alt="PyPI"></a>
+  <a href="https://pypi.org/project/bitbully-databases/"><img src="https://img.shields.io/pypi/pyversions/bitbully-databases.svg" alt="Python versions"></a>
+  <img src="https://img.shields.io/pypi/dm/bitbully-databases" alt="PyPI downloads">
+  <img src="https://img.shields.io/pypi/l/bitbully-databases" alt="License">
+  <img src="https://github.com/MarkusThill/bitbully-databases/actions/workflows/wheels.yml/badge.svg" alt="Build">
+  <img src="https://github.com/MarkusThill/bitbully-databases/actions/workflows/lint.yml/badge.svg" alt="Lint and type check">
+</p>
 
 **BitBully Databases** is a companion library to [BitBully](https://github.com/MarkusThill/BitBully) that provides precomputed **Connect-4 opening books** with millions of evaluated positions.
 It includes a **pure-Python reference implementation** (no NumPy dependency) demonstrating how to read, search, and interpret these binary databases — ideal for educational use and exploration.
@@ -16,6 +24,9 @@ Install `bitbully-databases` via pip:
 
 ```bash
 pip install bitbully-databases
+# or, with uv:
+uv add bitbully-databases          # in a uv project
+uv pip install bitbully-databases  # in an existing virtual environment
 ```
 
 ## Usage
@@ -60,49 +71,20 @@ print("Has win distances:", db.has_win_distances())
 
 You will find further examples and the full API reference under [https://markusthill.github.io/bitbully-databases/](https://markusthill.github.io/bitbully-databases/)
 
-# Development (Debian-based Systems)
+## Contributing & Development
 
-## Install & Activate virtualenv
+Contributions are welcome. The development guide covers the uv environment,
+the prek hooks (Ruff, ty, Commitizen), tests, local builds, the documentation,
+and the release workflow:
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
+📘 https://markusthill.github.io/bitbully-databases/develop/
 
-## Install Dependencies
+If you're contributing code, please:
 
-```bash
-pip install -e .[dev,ci]
-```
+1. Install and run the prek hooks before committing.
+2. Write or update tests for all behavioral changes.
+3. Use conventional commit messages (checked by Commitizen).
 
-```bash
-pre-commit install
-```
+## License
 
-You can run pre-commit before a commit with:
-
-```bash
-pre-commit run
-```
-
-## Commitizen
-
-### Bump Version
-
-```bash
-cz bump --dry-run # first perform a dry run
-cz bump
-git push origin tag x.x.x
-```
-
-An alpha release can be created like this:
-```bash
-cz bump --prerelease alpha
-```
-
-### Push commit and tag atomically
-
-For example, pushing the commit and tag for `v0.0.2-a1` would be done like this:
-```bash
-git push --atomic origin master v0.0.2-a1
-```
+This project is licensed under the [MIT license](LICENSE).

@@ -3,17 +3,21 @@
 
 ## Installing BitBully Databases
 
-Install `bitbully-databases` via pip:
-
+Install `bitbully-databases` with pip or [uv](https://docs.astral.sh/uv/). With uv,
+use `uv add` in a project, or `uv pip install` in an existing virtual environment.
 
 === "Latest"
     ```bash
     pip install bitbully-databases
+    # or
+    uv add bitbully-databases
     ```
 
 === "Version x.y.z"
     ```bash
     pip install bitbully-databases==x.y.z
+    # or
+    uv add bitbully-databases==x.y.z
     ```
 
 ## Usage
