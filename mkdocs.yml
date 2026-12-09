@@ -18,6 +18,7 @@ nav:
   - Getting Started: getting_started.md
   - API Reference:
       - bitbully_databases: python.md
+  - Develop: develop.md
   - Changelog: CHANGELOG.md
 
 

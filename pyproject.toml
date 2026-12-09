@@ -1,7 +1,7 @@
 # https://packaging.python.org/en/latest/tutorials/packaging-projects/#creating-pyproject-toml
 [project]
 name = "bitbully-databases"
-dynamic = ["version"]
+version = "0.0.2"
 description = "Opening Databases for the Board Game Connect-4"
 authors = [
     { name = "Markus Thill" }
@@ -13,6 +13,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 
 license = "MIT"
+license-files = ["LICENSE"]
 
 keywords = ["connect-4", "opening book", "database"]
 classifiers = [
@@ -22,49 +23,49 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: Implementation :: CPython",
-  # "Programming Language :: C++",  # keep only if you actually ship C++ sources
 ]
-dependencies = []  # Add Python dependencies required for your project
+dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/MarkusThill/bitbully-databases"
 Issues = "https://github.com/MarkusThill/bitbully-databases/issues"
 
-[project.optional-dependencies]
-# Specify optional dependency groups
-dev = [
-    "commitizen", # Required for versioning
-    "pre-commit", # For managing Git hooks (optional)
-    "build",
-    "twine",
-    "readme_renderer[md]",
-    "keyrings.alt",
-    "pydoclint",
+# Development-only dependencies (PEP 735). Unlike extras, these are not part of
+# the published package metadata. `uv sync` installs the `dev` group by default.
+[dependency-groups]
+test = [
+    "pytest",
+    "pytest-cov",
+]
+docs = [
     "mkdocstrings[python]>=1.0.8",
     "zensical==0.1.6",
-    "pytest",
-    "pyrefly"
+]
+dev = [
+    { include-group = "test" },
+    { include-group = "docs" },
+    "commitizen", # For versioning and commit message checks
+    "prek", # For managing Git hooks
+    "pydoclint",
+    "ruff",
+    "ty",
 ]
 
-notebooks = [
-    "matplotlib",
-    "ipywidgets",
-    "ipympl",
-    "numpy"
-]
-
-ci = [
-    "pytest", # For testing
-    "ruff", # For linting
-]
+# Zensical needs Python 3.11; the package itself still supports 3.10.
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.11" }
+dev = { requires-python = ">=3.11" }
 
 [build-system]
-requires = ["build", "setuptools>=70", "wheel"]
+requires = ["setuptools>=77.0.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
 include-package-data = true  # Include additional non-Python files (e.g., libraries)
+
+[tool.setuptools.package-data]
+"bitbully_databases" = ["assets/*"]
 
 [tool.setuptools.packages.find]
 where = ["src"]  # list of folders that contain the packages (["."] by default)
@@ -72,15 +73,11 @@ include = ["bitbully_databases"]  # package names should match these glob patter
 exclude = ["tests*"] # exclude packages matching these glob patterns (empty by default)
 namespaces = false  # to disable scanning PEP 420 namespaces (true by default)
 
-[tool.setuptools.dynamic]
-version = {file = "version.txt"}
-
 [tool.commitizen]
 name = "cz_conventional_commits"
 version_scheme = "semver"
-version = "0.0.2" # Current version managed by Commitizen
-version_files = ["pyproject.toml", "version.txt", "src/bitbully_databases/__init__.py"] # if cz can directly bump it
-# pre_bump_hooks = "./scripts/update_version.sh"
+version_provider = "uv" # Reads the version from [project]; updates pyproject.toml and uv.lock
+version_files = ["src/bitbully_databases/__init__.py"] # if cz can directly bump it
 tag_format = "v$version"  # Tag format (e.g., v1.0.0)
 changelog_file = "docs/CHANGELOG.md"  # File to store changelog (if needed)
 update_changelog_on_bump = true
@@ -138,10 +135,5 @@ select = [
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
-[tool.pyrefly]
-project-includes = ["src/bitbully_databases"]
-project-excludes = [
-    "**/*.pyi",
-]
-python-version = "3.10.0"
-ignore-missing-imports = ["*"]
+[tool.ty.environment]
+python-version = "3.10"
