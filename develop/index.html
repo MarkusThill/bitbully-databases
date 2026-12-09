@@ -1,0 +1,1091 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://markusthill.github.io/bitbully-databases/develop/">
+      
+      
+      
+      
+        <link rel="prev" href="../python/">
+      
+      
+        <link rel="next" href="../CHANGELOG/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Develop - BitBully Databases Docs</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.616b03a6.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="BitBully Databases Docs" class="md-header__button md-logo" aria-label="BitBully Databases Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BitBully Databases Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Develop
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting_started/" class="md-tabs__link">
+        
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../python/" class="md-tabs__link">
+          
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="././" class="md-tabs__link">
+        
+  
+  Develop
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../CHANGELOG/" class="md-tabs__link">
+        
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="BitBully Databases Docs" class="md-nav__button md-logo" aria-label="BitBully Databases Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BitBully Databases Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  bitbully_databases
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Develop
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Develop
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-clone-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Clone the repository
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-install-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Install uv
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-install-development-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Install development dependencies
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Install development dependencies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changing-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changing dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-install-git-hooks-prek" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Install Git hooks (prek)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-running-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Running tests
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-building-the-package-locally-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Building the package locally (optional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-documentation-zensical" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Documentation (Zensical)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-clone-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Clone the repository
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-install-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Install uv
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-install-development-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Install development dependencies
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Install development dependencies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changing-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changing dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-install-git-hooks-prek" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Install Git hooks (prek)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-running-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Running tests
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-building-the-package-locally-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Building the package locally (optional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-documentation-zensical" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Documentation (Zensical)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="development">Development</h1>
+<h2 id="1-clone-the-repository">1. Clone the repository</h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MarkusThill/bitbully-databases.git
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>bitbully-databases
+</span></code></pre></div>
+<h2 id="2-install-uv">2. Install uv</h2>
+<p>The project uses <a href="https://docs.astral.sh/uv/">uv</a> to manage the development
+environment. On Linux and macOS:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span>-LsSf<span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</span></code></pre></div>
+<p>See the <a href="https://docs.astral.sh/uv/getting-started/installation/">installation guide</a>
+for Windows and other options.</p>
+<h2 id="3-install-development-dependencies">3. Install development dependencies</h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span><span class="c1"># the Python version used in CI</span>
+</span></code></pre></div>
+<p>Later, a plain <code>uv sync</code> is enough to update the environment.</p>
+<p>This creates <code>.venv</code> and installs <code>bitbully-databases</code> in editable mode, plus
+the development tools (Ruff, ty, pytest, coverage, Commitizen, prek, pydoclint
+and Zensical) in the versions recorded in <code>uv.lock</code>.</p>
+<p>Prefix commands with <code>uv run</code> to run them in this environment. You can also
+activate it with <code>source .venv/bin/activate</code> (Windows: <code>.\.venv\Scripts\activate</code>)
+and leave the prefix out.</p>
+<p>If uv warns that it failed to hardlink files, its cache and the project are on
+different filesystems, which is common in Codespaces and containers. The
+installation still works. Set <code>UV_LINK_MODE=copy</code> to hide the warning.</p>
+<p>If you have an older <code>venv/</code> created with pip, deactivate it first. Delete it
+only after reinstalling the Git hooks in the next step, because the old hooks
+may still point to it.</p>
+<h3 id="changing-dependencies">Changing dependencies</h3>
+<p>Development dependencies are listed under <code>[dependency-groups]</code> in
+<code>pyproject.toml</code>. Commit <code>uv.lock</code> together with every dependency change; CI
+fails if the two do not match.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>&lt;package&gt;<span class="w">               </span><span class="c1"># add a development dependency</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>uv<span class="w"> </span>lock<span class="w"> </span>--upgrade-package<span class="w"> </span>&lt;package&gt;<span class="w">  </span><span class="c1"># update one locked package</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>uv<span class="w"> </span>lock<span class="w"> </span>--upgrade<span class="w">                    </span><span class="c1"># update all locked packages</span>
+</span></code></pre></div>
+<h2 id="4-install-git-hooks-prek">4. Install Git hooks (prek)</h2>
+<p>Prek reads <code>.pre-commit-config.yaml</code>. The type-check hook calls <code>uv</code>, so <code>uv</code>
+must be on your <code>PATH</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>run<span class="w"> </span>prek<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-commit<span class="w"> </span>--hook-type<span class="w"> </span>commit-msg<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
+</span></code></pre></div>
+<p>This activates:</p>
+<ul>
+<li><strong>pre-commit stage</strong>: formatting, linting, and static checks before each commit</li>
+<li><strong>commit-msg</strong>: Commitizen / conventional commit message validation</li>
+<li><strong>pre-push</strong>: Commitizen branch and commit checks before pushing</li>
+</ul>
+<p>To run all hooks manually, as CI does:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>run<span class="w"> </span>prek<span class="w"> </span>run<span class="w"> </span>--all-files
+</span></code></pre></div>
+<p>To run the type checker directly:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>uv<span class="w"> </span>run<span class="w"> </span>ty<span class="w"> </span>check<span class="w"> </span>src/bitbully_databases
+</span></code></pre></div>
+<p>To update the pinned hook revisions in <code>.pre-commit-config.yaml</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>run<span class="w"> </span>prek<span class="w"> </span>update
+</span></code></pre></div>
+<h2 id="5-running-tests">5. Running tests</h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-vv
+</span></code></pre></div>
+<p>To test with another Python version without changing <code>.venv</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11<span class="w"> </span>--no-dev<span class="w"> </span>--group<span class="w"> </span><span class="nb">test</span><span class="w"> </span>pytest<span class="w"> </span>tests/
+</span></code></pre></div>
+<p>Run with coverage:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>--cov<span class="o">=</span>bitbully_databases<span class="w"> </span>--cov-report<span class="o">=</span>term-missing
+</span></code></pre></div>
+<h2 id="6-building-the-package-locally-optional">6. Building the package locally (optional)</h2>
+<p>Build the source distribution and the wheel:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>dist/<span class="w"> </span><span class="c1"># remove old builds</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>uv<span class="w"> </span>build
+</span></code></pre></div>
+<p>Run the tests against the built wheel instead of the source folder. This also
+catches files, such as the databases, that are missing from the package:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--no-project<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>--with<span class="w"> </span>dist/*.whl<span class="w"> </span>--with<span class="w"> </span>pytest<span class="w"> </span>pytest<span class="w"> </span>tests/
+</span></code></pre></div>
+<p>Check the package metadata and the README rendering:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>uvx<span class="w"> </span>twine<span class="w"> </span>check<span class="w"> </span>--strict<span class="w"> </span>dist/*
+</span></code></pre></div>
+<h2 id="7-documentation-zensical">7. Documentation (Zensical)</h2>
+<p>Zensical builds and serves the documentation site. It reads the existing
+<code>mkdocs.yml</code> configuration; the filename is retained for compatibility, but
+MkDocs is no longer used.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>uv<span class="w"> </span>run<span class="w"> </span>zensical<span class="w"> </span>build<span class="w">   </span><span class="c1"># writes the site to site/</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>uv<span class="w"> </span>run<span class="w"> </span>zensical<span class="w"> </span>serve<span class="w">   </span><span class="c1"># preview at http://127.0.0.1:8000</span>
+</span></code></pre></div>
+<h1 id="github-actions">GitHub Actions</h1>
+<p>The workflows are found under <code>.github/workflows/</code>.</p>
+<ul>
+<li><strong>Build</strong> (<code>wheels.yml</code>) runs on pull requests to <code>master</code>. It builds the
+  wheel and the sdist and tests the wheel on Linux, macOS, and Windows for all
+  supported Python versions. Pull-request and manually started runs do not
+  publish packages. Pushing a version tag starting with <code>v</code> publishes stable
+  releases to PyPI and prereleases to TestPyPI.</li>
+<li><strong>Lint and type check</strong> (<code>lint.yml</code>) runs the prek hooks, including Ruff and
+  ty, on pull requests and on pushes to <code>master</code>.</li>
+<li><strong>Generate Documentation</strong> (<code>docs.yml</code>) builds the Zensical site on pull
+  requests without deploying it. Stable version tags build and deploy it.</li>
+</ul>
+<p>Every release contains the databases (about 18 MB each for the wheel and the
+sdist), so keep the number of releases low. To publish documentation changes
+without a release, start the documentation workflow manually on <code>master</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>gh<span class="w"> </span>workflow<span class="w"> </span>run<span class="w"> </span>docs.yml<span class="w"> </span>--ref<span class="w"> </span>master
+</span></code></pre></div>
+<h1 id="contributing">Contributing</h1>
+<p>Contributions are welcome! Follow these steps:</p>
+<ol>
+<li>Fork the repository.</li>
+<li>Create a new branch for your changes:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature-name
+</span></code></pre></div></li>
+<li><a href="#2-install-uv">Install uv</a>, then the development dependencies:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>uv<span class="w"> </span>sync
+</span></code></pre></div></li>
+<li>Install prek hooks:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>uv<span class="w"> </span>run<span class="w"> </span>prek<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-commit<span class="w"> </span>--hook-type<span class="w"> </span>commit-msg<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
+</span></code></pre></div></li>
+<li>Commit your changes:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: Add feature or fix description"</span>
+</span></code></pre></div></li>
+<li>Push to your branch:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature-name
+</span></code></pre></div></li>
+<li>Open a pull request.</li>
+</ol>
+<h1 id="merging-and-releasing">Merging and Releasing</h1>
+<p>Merging a pull request does not publish a release. The workflow in
+<code>.github/workflows/wheels.yml</code> publishes only when a version tag starting with
+<code>v</code> is pushed. After the pull request has been reviewed and its required checks
+pass:</p>
+<ol>
+<li>Merge the pull request into <code>master</code> using GitHub or <code>gh pr merge</code>.</li>
+<li>Update the local branch and make sure it is clean:</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>git<span class="w"> </span>switch<span class="w"> </span>master
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>origin<span class="w"> </span>master
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+</span></code></pre></div>
+<ol>
+<li>Preview the version bump, then apply it. Commitizen selects the bump from
+   the conventional commits since the previous tag; review the preview and use
+   an explicit option such as <code>--increment minor</code> only when that is the
+   intended release level.</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump
+</span></code></pre></div>
+<p><code>cz bump</code> updates <code>pyproject.toml</code>, <code>uv.lock</code>, <code>src/bitbully_databases/__init__.py</code>
+   and <code>docs/CHANGELOG.md</code>, creates a release commit, and adds the
+   corresponding <code>v...</code> tag. Check the resulting commit and tag before
+   publishing them:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>git<span class="w"> </span>log<span class="w"> </span>-1<span class="w"> </span>--oneline
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="w"> </span>HEAD
+</span></code></pre></div>
+<ol>
+<li>Push the release commit and its tag together. This pushes the exact tag
+   attached to <code>HEAD</code> and avoids publishing only one of them:</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">"</span>
+</span></code></pre></div>
+<ol>
+<li>Confirm that the workflow started and watch its result:</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>gh<span class="w"> </span>run<span class="w"> </span>list<span class="w"> </span>--workflow<span class="o">=</span>wheels.yml<span class="w"> </span>--limit<span class="w"> </span><span class="m">5</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>gh<span class="w"> </span>run<span class="w"> </span>watch<span class="w"> </span>&lt;run-id&gt;<span class="w"> </span>--exit-status
+</span></code></pre></div>
+<p>Stable <code>v...</code> tags publish to PyPI after the tests succeed. Prerelease tags
+   publish to TestPyPI. They must contain a hyphen, for example <code>v1.2.3-rc0</code>:
+   the workflow treats a tag without one, such as <code>v1.2.3rc0</code>, as a stable
+   release.</p>
+<p>Prereleases can be created like this:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>alpha<span class="w">   </span><span class="c1"># Creates a tag such as v1.2.4-a0</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc<span class="w"> </span>--increment<span class="w"> </span>minor<span class="w"> </span><span class="c1"># To bump the minor version and start a pre-release</span>
+</span></code></pre></div>
+<p>Prereleases upload the full package, including the databases, to TestPyPI, so
+use them only when a test upload is really needed.</p>
+<h2 id="commit-types">Commit types</h2>
+<table>
+<thead>
+<tr>
+<th>Commit Type</th>
+<th>Title</th>
+<th>Description</th>
+<th style="text-align: center;">Emoji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feat</code></td>
+<td>Features</td>
+<td>A new feature</td>
+<td style="text-align: center;">✨</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td>Bug Fixes</td>
+<td>A bug Fix</td>
+<td style="text-align: center;">🐛</td>
+</tr>
+<tr>
+<td><code>docs</code></td>
+<td>Documentation</td>
+<td>Documentation only changes</td>
+<td style="text-align: center;">📚</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>Styles</td>
+<td>Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)</td>
+<td style="text-align: center;">💎</td>
+</tr>
+<tr>
+<td><code>refactor</code></td>
+<td>Code Refactoring</td>
+<td>A code change that neither fixes a bug nor adds a feature</td>
+<td style="text-align: center;">📦</td>
+</tr>
+<tr>
+<td><code>perf</code></td>
+<td>Performance Improvements</td>
+<td>A code change that improves performance</td>
+<td style="text-align: center;">🚀</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td>Tests</td>
+<td>Adding missing tests or correcting existing tests</td>
+<td style="text-align: center;">🚨</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>Builds</td>
+<td>Changes that affect the build system or external dependencies (example scopes: gulp, broccoli, npm)</td>
+<td style="text-align: center;">🛠</td>
+</tr>
+<tr>
+<td><code>ci</code></td>
+<td>Continuous Integrations</td>
+<td>Changes to our CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs)</td>
+<td style="text-align: center;">⚙️</td>
+</tr>
+<tr>
+<td><code>chore</code></td>
+<td>Chores</td>
+<td>Other changes that don't modify src or test files</td>
+<td style="text-align: center;">♻️</td>
+</tr>
+<tr>
+<td><code>revert</code></td>
+<td>Reverts</td>
+<td>Reverts a previous commit</td>
+<td style="text-align: center;">🗑</td>
+</tr>
+</tbody>
+</table>
+<h1 id="publish-to-pypi">Publish to PyPI</h1>
+<p>Releases are published by GitHub Actions, as described in
+<a href="#merging-and-releasing">Merging and Releasing</a>. The workflow uses
+<a href="https://docs.pypi.org/trusted-publishers/">trusted publishing</a>, so no API token
+or <code>~/.pypirc</code> file is needed.</p>
+<h2 id="test-a-published-version">Test a Published Version</h2>
+<p><code>--refresh-package</code> makes uv check PyPI again, so that it finds a release right
+after publishing:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--no-project<span class="w"> </span>--refresh-package<span class="w"> </span>bitbully-databases<span class="w"> </span>--with<span class="w"> </span>bitbully-databases<span class="o">==</span>x.x.x<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import bitbully_databases; print(bitbully_databases.__version__)"</span>
+</span></code></pre></div>
+<p>For a prerelease on TestPyPI:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--no-project<span class="w"> </span>--index<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span>--index-strategy<span class="w"> </span>unsafe-best-match<span class="w"> </span>--refresh-package<span class="w"> </span>bitbully-databases<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">  </span>--with<span class="w"> </span>bitbully-databases<span class="o">==</span>x.x.xrc0<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import bitbully_databases; print(bitbully_databases.__version__)"</span>
+</span></code></pre></div>
+<h2 id="publish-manually-fallback">Publish Manually (Fallback)</h2>
+<p>Use this only if the workflow is unavailable. Create an API token in the
+account settings of <a href="https://test.pypi.org/">TestPyPI</a> or
+<a href="https://pypi.org/">PyPI</a>. <code>uv publish</code> does not read <code>~/.pypirc</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>dist/
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>uv<span class="w"> </span>build
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>uvx<span class="w"> </span>twine<span class="w"> </span>check<span class="w"> </span>--strict<span class="w"> </span>dist/*
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">UV_PUBLISH_TOKEN</span><span class="o">=</span>&lt;your_api_token&gt;
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>uv<span class="w"> </span>publish<span class="w"> </span>--publish-url<span class="w"> </span>https://test.pypi.org/legacy/<span class="w"> </span><span class="c1"># TestPyPI</span>
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>uv<span class="w"> </span>publish<span class="w"> </span><span class="c1"># PyPI</span>
+</span></code></pre></div>
+<p>TestPyPI and PyPI need separate tokens.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.code.annotate","content.code.select","navigation.instant","navigation.instant.progress","navigation.tracking","navigation.tabs","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>
