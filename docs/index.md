@@ -15,11 +15,17 @@ For performance-critical applications, prefer the optimized [BitBully C++/pybind
 
 ## 🗂️ Available Databases
 
-| Name | File | Ply Depth | Entries | Contains Win Distances | Disk Size | In-Memory Size (Python) | Description |
+| Name | File | Ply Depth | Entries | Contains Win Distances | Disk Size | In-Memory Size (CPython 3.12) | Description |
 |------|------|------------|----------|-------------------------|------------|--------------------------|--------------|
-| **8-ply** | `book_8ply.dat` | 8 | 34 515 | ✗ | 102 KB | 277 336 B (~271 KB) | Smallest opening book, containing all unique positions up to 8 moves. Stores only win/loss outcomes without distances. |
-| **12-ply** | `book_12ply.dat` | 12 | 1 735 945 | ✗ | 6.7 MB | 15 225 112 B (~14.9 MB) | Covers all positions up to 12 plies (≈ 1.7 M). Stores only win/loss outcomes (−1 = loss, 0 = draw, 1 = win). |
-| **12-ply-dist** *(default)* | `book_12ply_distances.dat` | 12 | 4 200 899 | ✓ | 21 MB | 34 724 184 B (~33.1 MB) | The most detailed book. Extends 12-ply by including signed distance values indicating how many moves remain until a win or loss. Recommended for research and analysis. |
+| **8-ply** | `book_8ply.dat` | 8 | 34 515 | ✗ | 102 KB | 3 176 596 B (~3.0 MB) | Smallest opening book, containing all unique positions up to 8 moves. Stores only win/loss outcomes without distances. |
+| **12-ply** | `book_12ply.dat` | 12 | 1 735 945 | ✗ | 6.7 MB | 165 711 768 B (~158 MB) | Covers all positions up to 12 plies (≈ 1.7 M). Stores only win/loss outcomes (−1 = loss, 0 = draw, 1 = win). |
+| **12-ply-dist** *(default)* | `book_12ply_distances.dat` | 12 | 4 200 899 | ✓ | 21 MB | 438 665 508 B (~418 MB) | The most detailed book. Extends 12-ply by including signed distance values indicating how many moves remain until a win or loss. Recommended for research and analysis. |
+
+The in-memory sizes are those reported by `get_book_memory_size()` for the
+pure-Python implementation on 64-bit CPython 3.12: the list, its
+`(position, value)` tuples, and their integers. CPython 3.14 needs about 8%
+more. PyPy stores the entries more compactly; its garbage collector reports
+about 1.4 MB, 53 MB, and 130 MB.
 
 All databases are **sorted by Huffman-encoded position keys** for efficient binary-search lookup.
 

@@ -130,7 +130,11 @@ def test_get_book_size(request: pytest.FixtureRequest, openingbook_fixture: str,
 
 
 def test_get_book_memory_size(openingbook_8ply: bbd.BitBullyDatabases) -> None:
-    """Test that the memory size is reported on CPython and is None on PyPy.
+    """Test that the memory size covers the list, its tuples, and their integers.
+
+    The expected size is counted per object id, so shared objects are counted
+    once. CPython's shared small integers (-5 to 256) are left out. On PyPy,
+    the method returns None.
 
     Args:
         openingbook_8ply (bbd.BitBullyDatabases): The 8-ply BitBullyDatabases instance.
@@ -138,9 +142,21 @@ def test_get_book_memory_size(openingbook_8ply: bbd.BitBullyDatabases) -> None:
     size = openingbook_8ply.get_book_memory_size()
     if sys.implementation.name == "pypy":
         assert size is None
-    else:
-        assert isinstance(size, int)
-        assert size > 0
+        return
+
+    book = openingbook_8ply.book
+    assert book is not None
+    objects: dict[int, object] = {id(book): book}
+    for entry in book:
+        objects[id(entry)] = entry
+        for value in entry:
+            if not -5 <= value <= 256:
+                objects[id(value)] = value
+    expected = sum(sys.getsizeof(obj) for obj in objects.values())
+
+    assert size == expected
+    assert size > sys.getsizeof(book)  # more than the list object alone
+    assert openingbook_8ply.get_book_memory_size() == size  # stored result
 
 
 def test_get_book_memory_size_without_database() -> None:

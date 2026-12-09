@@ -108,6 +108,7 @@ class BitBullyDatabases:
         self.db_name = db_name
         self.book: list[tuple[int, int]] | None = None
         self.with_distances: bool = False
+        self._book_memory_size: int | None = None  # computed by get_book_memory_size()
         if db_name is not None:
             db_path = Path(BitBullyDatabases.get_database_path(db_name))
             self.with_distances = db_name in ["default", "12-ply-dist"]
@@ -336,11 +337,21 @@ class BitBullyDatabases:
         return len(self.book) if self.book is not None else None
 
     def get_book_memory_size(self) -> int | None:
-        """Return the approximate memory size of the loaded book list.
+        """Return the memory used by the loaded book, in bytes.
 
-        The size is that of the list object itself, as reported by
-        `sys.getsizeof`. PyPy does not implement `sys.getsizeof`; there, the
-        method returns `None`.
+        The size includes the list, its `(position, value)` tuples, and the
+        integers in them, as reported by `sys.getsizeof`. Small integers (-5 to
+        256) are not counted: CPython shares one object for each of them in the
+        whole interpreter.
+
+        The first call goes through the whole book, which takes about two
+        seconds for the 12-ply-dist database. The result is stored, so later
+        calls return immediately.
+
+        PyPy does not report the size of single objects (`sys.getsizeof` raises
+        `TypeError`), so the method returns `None` there. PyPy also stores the
+        tuples more compactly: its garbage collector reports about a third of
+        CPython's memory use for the same book.
 
         Returns:
             int | None: Size in bytes, or `None` on Python implementations
@@ -386,10 +397,9 @@ class BitBullyDatabases:
         """
         if self.book is None:
             raise ValueError("No database loaded; cannot determine book memory size.")
-        try:
-            return sys.getsizeof(self.book)
-        except TypeError:  # PyPy always raises TypeError here
-            return None
+        if self._book_memory_size is None:
+            self._book_memory_size = BitBullyDatabases._memory_size(self.book)
+        return self._book_memory_size
 
     def has_win_distances(self) -> bool:
         """Indicate whether the loaded database stores winning distances (scores) separately.
@@ -451,6 +461,32 @@ class BitBullyDatabases:
         if self.book is None:
             raise ValueError("No database loaded; cannot determine if it has win distances.")
         return self.with_distances
+
+    # ---------- Memory size ----------
+
+    @staticmethod
+    def _memory_size(book: list[tuple[int, int]]) -> int | None:
+        """Add up the memory used by a book list, its tuples, and their integers.
+
+        Integers from -5 to 256 are skipped, because CPython keeps one shared
+        object for each of them. Every other integer in a book is a separate
+        object, so no object is counted twice.
+
+        Args:
+            book (list[tuple[int, int]]): The book entries.
+
+        Returns:
+            int | None: Size in bytes, or `None` if `sys.getsizeof` is not
+                available (PyPy).
+        """
+        getsizeof = sys.getsizeof
+        try:
+            size = getsizeof(book)
+        except TypeError:  # PyPy always raises TypeError here
+            return None
+        size += sum(getsizeof(entry) for entry in book)
+        size += sum(getsizeof(value) for entry in book for value in entry if not -5 <= value <= 256)
+        return size
 
     # ---------- Binary file reading ----------
 
