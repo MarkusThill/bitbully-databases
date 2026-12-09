@@ -40,9 +40,8 @@ dev = [
     "readme_renderer[md]",
     "keyrings.alt",
     "pydoclint",
-    "mkdocs",
-    "mkdocstrings[python]",
-    "mkdocs-material",
+    "mkdocstrings[python]>=1.0.8",
+    "zensical==0.1.6",
     "pytest",
     "pyrefly"
 ]
