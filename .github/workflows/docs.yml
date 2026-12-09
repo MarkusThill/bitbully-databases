@@ -9,10 +9,14 @@ on:
 jobs:
   generate-docs:
     name: Generate and Deploy Mkdocs Documentation
-    if: >
-      ${{ github.event.workflow_run.conclusion == 'success' &&
-          startsWith(github.ref, 'refs/tags/v') &&
-          !contains(github.ref, '-') }} # Only stable tags
+    # Only after a successful Build run for a stable version tag. For tag
+    # pushes, head_branch is the tag name. Pull-request and manual Build runs
+    # must not deploy the documentation.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      startsWith(github.event.workflow_run.head_branch, 'v') &&
+      !contains(github.event.workflow_run.head_branch, '-')
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -24,6 +28,7 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v3
         with:
+          ref: ${{ github.event.workflow_run.head_sha }} # the tagged commit, not master
           submodules: recursive
 
       # Step 2: Set up Python
@@ -49,7 +54,6 @@ jobs:
 
       # Step 7: Deploy to GitHub Pages
       - name: Deploy to GitHub Pages
-        if: "!contains(github.ref, '-')" # Skip pre-release tags
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
