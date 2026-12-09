@@ -1,4 +1,4 @@
-"""BitBully Databases: A collection of 8-ply and 12-ply openingdatabases.
+"""BitBully Databases: A collection of 8-ply and 12-ply opening databases.
 
 Homepage: https://github.com/MarkusThill/bitbully-databases
 """
