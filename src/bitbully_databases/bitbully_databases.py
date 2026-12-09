@@ -301,8 +301,8 @@ class BitBullyDatabases:
             ```python
             import bitbully_databases as bbd
 
-            # Default: loads the 12-ply-dist database automatically
-            db_default = bbd.BitBullyDatabases()
+            # "default" loads the 12-ply-dist database
+            db_default = bbd.BitBullyDatabases("default")
             print(db_default.get_book_size())  # 4200899
 
             # Load the 8-ply opening book
@@ -349,8 +349,8 @@ class BitBullyDatabases:
             ```python
             import bitbully_databases as bbd
 
-            # Default: loads the 12-ply-dist database automatically
-            db_default = bbd.BitBullyDatabases()
+            # "default" loads the 12-ply-dist database
+            db_default = bbd.BitBullyDatabases("default")
             print(db_default.get_book_memory_size())
 
             # Load the 8-ply opening book
@@ -409,7 +409,7 @@ class BitBullyDatabases:
             ```python
             import bitbully_databases as bbd
 
-            db_default = bbd.BitBullyDatabases()  # default = "12-ply-dist"
+            db_default = bbd.BitBullyDatabases("default")  # the 12-ply-dist database
             print(db_default.has_win_distances())  # True
             ```
 
