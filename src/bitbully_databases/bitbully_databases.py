@@ -339,10 +339,17 @@ class BitBullyDatabases:
     def get_book_memory_size(self) -> int | None:
         """Return the memory used by the loaded book, in bytes.
 
-        The size includes the list, its `(position, value)` tuples, and the
-        integers in them, as reported by `sys.getsizeof`. Small integers (-5 to
-        256) are not counted: CPython shares one object for each of them in the
-        whole interpreter.
+        The size is the sum of `sys.getsizeof` over the list, its
+        `(position, value)` tuples, and the integers in them. Integers from -5
+        to 256 are not counted, because CPython shares one object for each of
+        them in the whole interpreter. This covers most values; the positions
+        and the distances below -5 (in the 12-ply-dist database) are separate
+        objects and are counted.
+
+        The process grows by about 10% more than this sum when a book is
+        loaded, because the memory allocator rounds every object up to a
+        multiple of 16 bytes. For 12-ply-dist on CPython 3.12, the method
+        returns about 439 MB, and the process grows by about 486 MB.
 
         The first call goes through the whole book, which takes about two
         seconds for the 12-ply-dist database. The result is stored, so later
@@ -350,8 +357,8 @@ class BitBullyDatabases:
 
         PyPy does not report the size of single objects (`sys.getsizeof` raises
         `TypeError`), so the method returns `None` there. PyPy also stores the
-        tuples more compactly: its garbage collector reports about a third of
-        CPython's memory use for the same book.
+        tuples more compactly: the process grows by about a third as much as on
+        CPython.
 
         Returns:
             int | None: Size in bytes, or `None` on Python implementations
@@ -469,8 +476,9 @@ class BitBullyDatabases:
         """Add up the memory used by a book list, its tuples, and their integers.
 
         Integers from -5 to 256 are skipped, because CPython keeps one shared
-        object for each of them. Every other integer in a book is a separate
-        object, so no object is counted twice.
+        object for each of them. Every other integer in a book, including equal
+        values in different entries, is a separate object created while reading
+        the file, so no object is counted twice.
 
         Args:
             book (list[tuple[int, int]]): The book entries.
